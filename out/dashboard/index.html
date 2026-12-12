@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Token Radar: 197 pre-token protocols ranked by implied launch value. Value is a log-log fit of market cap on TVL; odds are an age-only logistic. Seven-day growth was tested and dropped: it worsened held-out miss.">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◉</span> TOKEN RADAR</div>
+  <div class="top-sub">DefiLlama protocol index · snapshot 2026-11-14 · 758 protocols</div>
+  <div class="tag">radar-7 · fitted model</div>
+</header>
+
+<section class="chips" id="chips">
+  <div class="chip"><b>758</b><span>protocols in snapshot</span></div>
+  <div class="chip"><b>×4.93 / ×3.40</b><span>held-out miss, LOO mean / median</span></div>
+  <div class="chip"><b>0.158 / 0.74</b><span>odds CV Brier / AUC</span></div>
+  <div class="chip"><b>Range honest</b><span>P25–75 covers 49.5% of 50%</span></div>
+  <div class="chip"><b>Variants tested · plain kept</b><span>growth, age, category, chains dropped</span></div>
+</section>
+
+<section class="hero" id="hero"></section>
+
+<section class="stats" id="stats"></section>
+
+<p class="method" id="method">Value is a direct log-log regression of market cap on TVL over the 128
+live traded peers; odds are a fitted logistic model on age alone. Seven-day
+growth was tested and dropped: it worsened held-out miss. Rank is by expected
+value — launch value × odds — with off-list rows at half. Full method, with
+every number, is in 0-method.md.</p>
+
+<section class="filters">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="verdict" aria-label="Farm verdict">
+    <option value="">All verdicts</option>
+    <option value="FARM">FARM</option>
+    <option value="MARGINAL">MARGINAL</option>
+    <option value="SKIP">SKIP</option>
+  </select>
+  <select id="sort" aria-label="Sort by">
+    <option value="ev">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="odds">Sort: odds</option>
+    <option value="age">Sort: age</option>
+    <option value="growth">Sort: 7-day growth</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="board">
+  <table>
+    <thead><tr>
+      <th class="num">#</th><th>Protocol</th><th class="num">TVL</th><th class="num">7D</th>
+      <th class="num">Age</th><th class="num">Implied</th><th class="num">Odds</th>
+      <th class="num">P25–P75</th><th>Verdict</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<div class="detail-backdrop" id="backdrop" hidden>
+  <div class="detail" id="detail" role="dialog" aria-modal="true"></div>
+</div>
+
+<noscript><p class="noscript">This dashboard needs JavaScript: the board is rendered from data.js beside the page.</p></noscript>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
